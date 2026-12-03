@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05080f">
+  <title>NEON RONIN · 像素机甲决斗</title>
+  <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">NR</span>
+        <span class="brand-copy">
+          <strong>NEON RONIN</strong>
+          <small>PIXEL MECH COMBAT</small>
+        </span>
+      </div>
+      <div class="topbar-meta">
+        <span>SECTOR 89 / ROOFTOP</span>
+        <span class="signal"><i></i> ARENA ONLINE</span>
+      </div>
+    </header>
+
+    <section class="cabinet is-menu" id="cabinet" aria-label="NEON RONIN 游戏区域">
+      <canvas id="game" width="480" height="270" aria-label="像素机甲对战画面"></canvas>
+
+      <div class="hud" id="hud" aria-hidden="true">
+        <div class="fighter-hud p1">
+          <div class="hud-top">
+            <span class="unit">UNIT 01</span>
+            <strong>AZURE-07</strong>
+            <span class="hp-value" id="hpValue1">100</span>
+          </div>
+          <div class="hp-meter">
+            <div class="hp-ghost" id="hpGhost1"></div>
+            <div class="hp-fill" id="hpFill1"></div>
+            <div class="meter-grid"></div>
+          </div>
+          <div class="sub-row">
+            <div class="mini-meter core">
+              <span>CORE</span>
+              <div class="mini-track"><i id="coreFill1"></i></div>
+            </div>
+            <div class="mini-meter guard">
+              <span>GUARD</span>
+              <div class="mini-track"><i id="guardFill1"></i></div>
+            </div>
+            <div class="wins" id="wins1" aria-label="AZURE-07 回合胜利数">
+              <i></i><i></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="round-hud">
+          <span class="round-label" id="roundLabel">ROUND 01</span>
+          <b class="timer" id="timer">60</b>
+          <span class="round-rule">BEST OF 3</span>
+        </div>
+
+        <div class="fighter-hud p2">
+          <div class="hud-top">
+            <span class="unit">UNIT 02</span>
+            <strong>CRIMSON-09</strong>
+            <span class="hp-value" id="hpValue2">100</span>
+          </div>
+          <div class="hp-meter">
+            <div class="hp-ghost" id="hpGhost2"></div>
+            <div class="hp-fill" id="hpFill2"></div>
+            <div class="meter-grid"></div>
+          </div>
+          <div class="sub-row">
+            <div class="mini-meter core">
+              <span>CORE</span>
+              <div class="mini-track"><i id="coreFill2"></i></div>
+            </div>
+            <div class="mini-meter guard">
+              <span>GUARD</span>
+              <div class="mini-track"><i id="guardFill2"></i></div>
+            </div>
+            <div class="wins" id="wins2" aria-label="CRIMSON-09 回合胜利数">
+              <i></i><i></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-fx" aria-hidden="true"></div>
+
+      <div class="overlay start-screen" id="startScreen">
+        <div class="start-grid">
+          <div class="start-panel">
+            <div class="eyebrow"><span></span> SECTOR 89 / 23:47</div>
+            <h1 class="game-title">
+              <span>NEON</span>
+              <span class="title-accent">RONIN</span>
+            </h1>
+            <p class="cn-title">像素机甲 · 霓虹死斗</p>
+            <p class="lede">三回合两胜。轻击积攒 CORE，重击破防，在雨夜天台活到最后。</p>
+            <div class="start-actions">
+              <button class="btn primary" data-mode="ai" type="button">
+                <span>单人 VS AI</span><b>START</b>
+              </button>
+              <button class="btn ghost" data-mode="local" type="button">
+                <span>本地双人</span><b>2P</b>
+              </button>
+            </div>
+            <div class="quick-controls">
+              <div><b>P1</b><span><kbd>A</kbd><kbd>D</kbd> 移动 <kbd>W</kbd> 跳跃 <kbd>S</kbd> 格挡 <kbd>F</kbd> 轻击 <kbd>G</kbd> 重击</span></div>
+              <div><b>P2</b><span><kbd>←</kbd><kbd>→</kbd> 移动 <kbd>↑</kbd> 跳跃 <kbd>↓</kbd> 格挡 <kbd>J</kbd> 轻击 <kbd>K</kbd> 重击</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="start-footer">
+          <span>AZURE-07 VS CRIMSON-09 / 60 SEC / BEST OF 3</span>
+          <span>PRESS START ▸</span>
+        </div>
+      </div>
+
+      <div class="overlay banner-overlay hidden" id="bannerOverlay" aria-live="polite">
+        <span class="banner-kicker" id="bannerKicker">ROUND 01</span>
+        <strong class="banner-text" id="bannerText">READY</strong>
+        <span class="banner-sub" id="bannerSub">FIGHT FOR SECTOR 89</span>
+      </div>
+
+      <div class="overlay result-screen hidden" id="resultOverlay">
+        <div class="result-inner">
+          <span class="eyebrow"><span></span> MATCH COMPLETE // SECTOR 89</span>
+          <h2 id="resultTitle">AZURE-07 WINS</h2>
+          <div class="result-score" id="resultScore">2 — 0</div>
+          <p id="resultMeta">The rooftop falls silent.</p>
+          <div class="result-actions">
+            <button class="btn primary" id="rematchBtn" type="button"><span>再战一局</span><b>REMATCH</b></button>
+            <button class="btn ghost" id="menuBtn" type="button"><span>返回选单</span><b>MENU</b></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay pause-screen hidden" id="pauseOverlay">
+        <div class="pause-inner">
+          <span>SYSTEM HOLD</span>
+          <h2>PAUSED</h2>
+          <p>按 <kbd>ESC</kbd> 继续战斗</p>
+          <button class="btn primary" id="resumeBtn" type="button"><span>继续</span><b>RESUME</b></button>
+        </div>
+      </div>
+
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="切换音效">SFX <span>ON</span></button>
+
+      <div class="touch-controls" id="touchControls" aria-hidden="true">
+        <div class="touch-side">
+          <button data-key="KeyA" type="button" aria-label="向左">◀</button>
+          <button data-key="KeyD" type="button" aria-label="向右">▶</button>
+          <button data-key="KeyW" type="button" aria-label="跳跃">↑</button>
+        </div>
+        <div class="touch-side">
+          <button data-key="KeyS" type="button" aria-label="格挡">盾</button>
+          <button data-key="KeyF" type="button" aria-label="轻击">斩</button>
+          <button data-key="KeyG" type="button" aria-label="重击">重</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="console">
+      <div class="console-line">
+        <span class="console-dot"></span>
+        <span id="modeStatus">AWAITING PILOT</span>
+        <span class="console-sep">/</span>
+        <span id="roundStatus">BEST OF 3</span>
+      </div>
+      <div class="console-hints">
+        <span><kbd>ESC</kbd> 暂停</span>
+        <span><kbd>M</kbd> 静音</span>
+        <span>BUILD 0.1.0 // 89-BLOCK</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
