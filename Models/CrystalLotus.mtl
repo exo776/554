@@ -1,0 +1,49 @@
+# Crystal Lotus materials
+newmtl PetalOuter
+Kd 0.82 0.36 0.58
+Ks 0.65 0.55 0.62
+Ns 110
+d 0.94
+illum 2
+
+newmtl PetalMid
+Kd 0.95 0.53 0.73
+Ks 0.70 0.58 0.65
+Ns 120
+d 0.94
+illum 2
+
+newmtl PetalInner
+Kd 1.00 0.72 0.85
+Ks 0.72 0.62 0.68
+Ns 125
+d 0.95
+illum 2
+
+newmtl ChampagneGold
+Kd 0.91 0.67 0.32
+Ks 1.00 0.91 0.70
+Ns 160
+illum 2
+
+newmtl AquaCrystal
+Kd 0.35 0.86 1.00
+Ks 0.90 1.00 1.00
+Ns 180
+d 0.90
+Ke 0.10 0.55 0.75
+illum 2
+
+newmtl FloatingCrystal
+Kd 0.65 0.43 0.90
+Ks 0.85 0.75 1.00
+Ns 160
+d 0.88
+Ke 0.22 0.08 0.40
+illum 2
+
+newmtl Obsidian
+Kd 0.025 0.030 0.060
+Ks 0.65 0.68 0.85
+Ns 150
+illum 2
