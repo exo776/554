@@ -1,0 +1,35 @@
+{
+  "name": "SQL",
+  "scopeName": "source.sql",
+  "patterns": [
+    { "name": "comment.line.double-dash.sql", "match": "--.*$" },
+    { "name": "comment.block.sql", "begin": "/\\*", "end": "\\*/" },
+    {
+      "name": "string.quoted.single.sql",
+      "begin": "'",
+      "end": "'",
+      "patterns": [ { "name": "constant.character.escape.sql", "match": "''" } ]
+    },
+    {
+      "name": "string.quoted.double.sql",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [ { "name": "constant.character.escape.sql", "match": "\"\"" } ]
+    },
+    { "name": "constant.numeric.sql", "match": "\\b\\d+(\\.\\d+)?\\b" },
+    {
+      "name": "keyword.control.sql",
+      "match": "(?i)\\b(SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|DATABASE|SCHEMA|INDEX|VIEW|TRIGGER|PROCEDURE|FUNCTION|JOIN|LEFT|RIGHT|INNER|OUTER|CROSS|ON|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|UNION|ALL|DISTINCT|AS|AND|OR|NOT|NULL|IS|IN|LIKE|BETWEEN|EXISTS|CASE|WHEN|THEN|ELSE|END|PRIMARY|FOREIGN|KEY|REFERENCES|CONSTRAINT|DEFAULT|AUTO_INCREMENT|UNIQUE|DESC|ASC|TRUNCATE|RENAME|SHOW|USE|EXPLAIN|DESCRIBE|GRANT|REVOKE|COMMIT|ROLLBACK|BEGIN|START)\\b"
+    },
+    {
+      "name": "support.function.sql",
+      "match": "(?i)\\b(COUNT|SUM|AVG|MIN|MAX|NOW|CURDATE|CURTIME|DATE_FORMAT|STR_TO_DATE|IFNULL|NULLIF|COALESCE|CONCAT|CONCAT_WS|SUBSTRING|SUBSTR|LENGTH|CHAR_LENGTH|TRIM|LTRIM|RTRIM|UPPER|LOWER|ROUND|FLOOR|CEIL|ABS|GROUP_CONCAT|REPLACE|CAST|CONVERT)\\b"
+    },
+    { "name": "constant.language.sql", "match": "(?i)\\b(TRUE|FALSE|UNKNOWN)\\b" },
+    {
+      "name": "storage.type.sql",
+      "match": "(?i)\\b(INT|INTEGER|BIGINT|SMALLINT|MEDIUMINT|TINYINT|VARCHAR|CHAR|TEXT|LONGTEXT|MEDIUMTEXT|DECIMAL|NUMERIC|FLOAT|DOUBLE|REAL|DATE|DATETIME|TIMESTAMP|TIME|YEAR|BLOB|JSON|ENUM|SET|BOOLEAN|BOOL)\\b"
+    },
+    { "name": "keyword.operator.sql", "match": "[-+*/%=<>!|&^~]+" }
+  ]
+}

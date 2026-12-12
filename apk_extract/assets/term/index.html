@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="xterm.css">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; }
+  #term { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+  .xterm { padding: 4px 6px; }
+  .xterm-viewport { overflow-y: auto !important; }
+</style>
+</head>
+<body>
+<div id="term"></div>
+<script src="xterm.js"></script>
+<script src="addon-fit.js"></script>
+<script>
+(function () {
+  var container = document.getElementById('term');
+  var term = new Terminal({
+    cursorBlink: true,
+    fontSize: 14,
+    fontFamily: 'monospace',
+    scrollback: 5000,
+    allowProposedApi: true,
+    theme: { background: '#0B0B0B', foreground: '#E6E6E6', cursor: '#E6E6E6' }
+  });
+  var fit = new FitAddon.FitAddon();
+  term.loadAddon(fit);
+  term.open(container);
+
+  function safeFit() {
+    try { fit.fit(); } catch (e) {}
+  }
+
+  function enc(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function dec(b64) {
+    return decodeURIComponent(escape(atob(b64)));
+  }
+
+  function androidWrite(data) {
+    try { Android.write(data); } catch (e) {}
+  }
+
+  window.termWrite = function (b64) { term.write(dec(b64)); };
+  window.termClear = function () { term.clear(); };
+  window.termSetFont = function (n) {
+    n = parseInt(n, 10);
+    if (!n) { n = 14; }
+    term.options.fontSize = n;
+    safeFit();
+  };
+  window.termSetTheme = function (bg, fg, cursor) {
+    term.options.theme = { background: bg, foreground: fg, cursor: cursor };
+    document.documentElement.style.backgroundColor = bg;
+    document.body.style.backgroundColor = bg;
+  };
+  window.termGetSelection = function () { return term.getSelection(); };
+  window.termFocus = function () { term.focus(); };
+  window.sendKey = function (seq) { androidWrite(seq); };
+  window.termFit = function () { safeFit(); };
+
+  term.onData(function (d) { androidWrite(d); });
+  term.onResize(function (size) {
+    try { Android.resize(size.cols, size.rows); } catch (e) {}
+  });
+
+  window.addEventListener('resize', safeFit);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(safeFit).observe(container); } catch (e) {}
+  }
+
+  safeFit();
+  var dims = fit.proposeDimensions ? fit.proposeDimensions() : null;
+  var cols = dims && dims.cols ? dims.cols : 80;
+  var rows = dims && dims.rows ? dims.rows : 24;
+  try { Android.onReady(cols, rows); } catch (e) {}
+})();
+</script>
+</body>
+</html>

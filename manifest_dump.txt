@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/axml.py", line 93, in <module>
+    parse_axml(sys.argv[1])
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/workspace/axml.py", line 61, in parse_axml
+    ns, name, attr_start, attr_size, attr_count = struct.unpack('<IIHHH', data[o+16:o+32])
+                                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+struct.error: unpack requires a buffer of 14 bytes

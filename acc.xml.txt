@@ -1,0 +1,2 @@
+=== rid 0x7f150004 type <class 'androguard.core.axml.ARSCResTableEntry'>
+=== rid 0x7f150000 type <class 'androguard.core.axml.ARSCResTableEntry'>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 助手</title>
+    <link rel="stylesheet" href="ai.css" />
+</head>
+<body>
+<div id="app">
+    <main id="msgs"></main>
+
+    <div id="empty">
+        <div class="empty-logo">AI</div>
+        <div class="empty-title">AI 助手</div>
+        <div class="empty-sub">输入问题开始对话</div>
+    </div>
+
+    <button id="jump" type="button" hidden>回到底部</button>
+
+    <div id="composer">
+        <div id="composerBox">
+            <textarea id="input" rows="1" placeholder="输入问题，可让我读取项目文件…"></textarea>
+            <div id="composerControls">
+                <button id="btnReadonly" class="robtn" type="button">读写</button>
+                <button id="btnModel" class="modelbtn" type="button"><span id="modelName">模型</span><span class="caret">▾</span></button>
+                <button id="send" type="button">发送</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 会话抽屉（顶部工具栏的会话图标触发） -->
+<div id="drawer" class="sheet" hidden>
+    <div class="sheet-mask" data-close></div>
+    <div class="sheet-body">
+        <div class="sheet-head">
+            <span>会话</span>
+            <div class="sheet-actions">
+                <button id="btnNew" class="link" type="button">新建</button>
+                <button id="btnClear" class="link danger" type="button">清空</button>
+            </div>
+        </div>
+        <div id="sessionList" class="sheet-list"></div>
+    </div>
+</div>
+
+<!-- 模型选择 -->
+<div id="modelSheet" class="sheet" hidden>
+    <div class="sheet-mask" data-close></div>
+    <div class="sheet-body">
+        <div class="sheet-head"><span>选择模型</span></div>
+        <div id="modelList" class="sheet-list"></div>
+    </div>
+</div>
+
+<!-- 重命名会话 -->
+<div id="rename" class="dialog" hidden>
+    <div class="dialog-mask"></div>
+    <div class="dialog-body">
+        <div class="dialog-title">重命名会话</div>
+        <input id="renameInput" class="dialog-input" type="text" placeholder="会话名称">
+        <div class="dialog-actions">
+            <button id="renameNo" class="btn-outline" type="button">取消</button>
+            <button id="renameYes" class="btn-fill" type="button">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- 确认（写文件 / 删除 / 清空） -->
+<div id="confirm" class="dialog" hidden>
+    <div class="dialog-mask"></div>
+    <div class="dialog-body">
+        <div class="dialog-title" id="confirmTitle">确认</div>
+        <div class="dialog-msg" id="confirmMsg"></div>
+        <div class="dialog-actions">
+            <button id="confirmNo" class="btn-outline" type="button">拒绝</button>
+            <button id="confirmYes" class="btn-fill" type="button">允许</button>
+        </div>
+    </div>
+</div>
+
+<script src="ai.js"></script>
+</body>
+</html>
