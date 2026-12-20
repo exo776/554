@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>h4xscripts loader 解码产物</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121722; --line:#1f2735;
+    --text:#e6e9ef; --muted:#8b95a7; --accent:#7aa2f7; --warn:#e0af68;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 80px}
+  h1{font-size:26px;letter-spacing:.2px;margin:0 0 10px}
+  .sub{color:var(--muted);margin:0 0 36px;font-size:14px}
+  h2{font-size:16px;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:600}
+  p{color:#c3cad8;margin:0 0 12px}
+  ol,ul{color:#c3cad8;padding-left:20px;margin:0 0 12px}
+  li{margin:6px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:#1a2130;padding:2px 6px;border-radius:4px;color:#a9c1ff}
+  .files{display:grid;gap:10px;margin:8px 0 0}
+  .file{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  }
+  .file .meta{min-width:0}
+  .file .name{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#dfe6f5;word-break:break-all}
+  .file .desc{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .file a{
+    flex:0 0 auto;text-decoration:none;color:#0b0e14;background:var(--accent);
+    padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;
+  }
+  .file a:hover{filter:brightness(1.1)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:500;width:150px}
+  td{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+  .note{
+    border-left:3px solid var(--warn);background:#1a1611;color:#e8d8b6;
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>h4xscripts loader 解码产物</h1>
+  <p class="sub">目标：<code>https://h4xscripts.xyz/loader</code> · 三层混淆 + 自定义 VM 载荷 · 仅用于安全分析</p>
+
+  <h2>解码链路</h2>
+  <ol>
+    <li>入口返回约 389 KB 的单行 Lua 混淆代码，使用自定义 Base64、HMAC-SHA256 校验与流加密。</li>
+    <li>首次解密得到约 209 KB 的中间层 Lua 自定义 VM，内含环境完整性与反调试检查（<code>typeof</code>、<code>iscclosure/islclosure</code>、<code>game:IsA("DataModel")</code>、<code>RunService:IsClient</code>、<code>Vector3/CFrame</code>、<code>string.pack/unpack</code>）。</li>
+    <li>密钥 VM 通过校验后返回 32 字节密钥，继续解密约 119 KB 的第二阶段 VM 字节码。</li>
+    <li>在隔离沙箱中执行并补齐 Roblox 语义后，载荷完整跑通：本质是一个名为 <code>H4xScripts</code> 的 Roblox 脚本中心/加载器 UI。</li>
+  </ol>
+
+  <h2>关键配置（从载荷明文中提取）</h2>
+  <table>
+    <tr><th>HubName</th><td>H4xScripts</td></tr>
+    <tr><th>Owner</th><td>h4xscripts</td></tr>
+    <tr><th>DiscordUrl</th><td>https://discord.gg/H4xScripts</td></tr>
+    <tr><th>ApiUrl</th><td>https://keysystem.pro/v1/loader.lua</td></tr>
+    <tr><th>RegistryUrl</th><td>https://cdn.keysystem.pro/h4xscripts/sciprts-list</td></tr>
+    <tr><th>KeyFile</th><td>h4xscripts/keys.txt</td></tr>
+    <tr><th>Providers</th><td>LootLabs · Linkvertise · Work.ink</td></tr>
+  </table>
+
+  <h2>下载</h2>
+  <div class="files">
+    <div class="file">
+      <div class="meta">
+        <div class="name">loader_original.lua</div>
+        <div class="desc">原始混淆加载器（389 KB，未执行）</div>
+      </div>
+      <a href="loader_original.lua" download>下载</a>
+    </div>
+    <div class="file">
+      <div class="meta">
+        <div class="name">remote_loader_api.lua</div>
+        <div class="desc">远程密钥校验 / 脚本下载 API 源码（7.3 KB）</div>
+      </div>
+      <a href="remote_loader_api.lua" download>下载</a>
+    </div>
+    <div class="file">
+      <div class="meta">
+        <div class="name">registry.json</div>
+        <div class="desc">载荷查询的脚本注册表（游戏 ID → scriptId）</div>
+      </div>
+      <a href="registry.json" download>下载</a>
+    </div>
+    <div class="file">
+      <div class="meta">
+        <div class="name">payload_stage2_strings.txt</div>
+        <div class="desc">第二阶段解密后的可读字符串常量（去重 196 条）</div>
+      </div>
+      <a href="payload_stage2_strings.txt" download>下载</a>
+    </div>
+  </div>
+
+  <h2>说明</h2>
+  <p>第二阶段本身为自定义 VM 字节码，尚未完全反编译为等价 Lua 源码；上述字符串与行为结论来自隔离环境中的实际执行与常量解密。</p>
+  <p class="note">该加载器会读取硬件标识、校验密钥并从远端下载并 <code>loadstring</code> 执行脚本。请勿在真实游戏环境或生产机器上运行。</p>
+</div>
+</body>
+</html>
