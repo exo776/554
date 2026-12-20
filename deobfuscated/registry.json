@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "places": {
+    "142823291": {
+      "name": "Murder Mystery 2",
+      "scriptId": "mm2"
+    },
+    "18794863104": {
+      "name": "Demonology",
+      "scriptId": "demonology"
+    },
+    "92416421522960": {
+      "name": "Slime RNG",
+      "scriptId": "slimerng"
+    }
+  },
+  "games": {
+    "994732206": {
+      "name": "BloxFruit",
+      "scriptId": "bloxfruit"
+    },
+    "2668101271": {
+      "name": "Fling Things and People",
+      "scriptId": "ftap"
+    },
+    "7326934954": {
+      "name": "99 Nights in the Forest",
+      "scriptId": "99nights"
+    },
+    "10563114921": {
+      "name": "Steal an Egg",
+      "scriptId": "sag"
+    },
+    "10148749921": {
+      "name": "Animal Hospital",
+      "scriptId": "ah"
+    },
+    "10039338037": {
+      "name": "Build a Ring Farm",
+      "scriptId": "barf"
+    },
+    "6739698191": {
+      "name": "Violence District",
+      "scriptId": "vd"
+    },
+    "6701277882": {
+      "name": "Fish It",
+      "scriptId": "fishit"
+    },
+    "4658598196": {
+      "name": "Attack on Titan Revolution",
+      "scriptId": "aot"
+    },
+    "10776692342": {
+      "name": "Snipe For Animals",
+      "scriptId": "snipe"
+    },
+    "9186719164": {
+      "name": "Sailor Piece",
+      "scriptId": "sp"
+    },
+    "4777817887": {
+      "name": "Blade Ball",
+      "scriptId": "bladeball" 
+    }
+  }
+}
