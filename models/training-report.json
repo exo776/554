@@ -1,0 +1,694 @@
+{
+  "format": "GML1",
+  "name": "Gomoku-Lite",
+  "version": "1.0.0",
+  "featureVersion": "local11-v1",
+  "architecture": {
+    "inputSize": 500,
+    "hidden1": 64,
+    "hidden2": 64,
+    "outputSize": 1,
+    "layers": [
+      {
+        "name": "fc1",
+        "in": 500,
+        "out": 64,
+        "activation": "relu"
+      },
+      {
+        "name": "fc2",
+        "in": 64,
+        "out": 64,
+        "activation": "relu"
+      },
+      {
+        "name": "fc3",
+        "in": 64,
+        "out": 1,
+        "activation": "linear"
+      }
+    ]
+  },
+  "parameterCount": 36289,
+  "quantization": "int8-per-output-row",
+  "quantizedBytes": 38158,
+  "payloadBytes": 37192,
+  "sha256": "2daba02d0b8e8bb0bbc4fc7304ea9497047f830f5e18f02859c892ecd29a7bd1",
+  "trainedAt": "2026-12-24T15:22:47.970666Z",
+  "seed": 20261224,
+  "durationSeconds": 143.34248917600007,
+  "timing": {
+    "phaseADataSeconds": 39.80500506399994,
+    "validationDataSeconds": 5.734202297000138,
+    "pretrainSeconds": 4.863598092999837,
+    "phaseBDataSeconds": 42.25553800800026,
+    "finalTrainSeconds": 38.73137155600034,
+    "evalSeconds": 8.663904316999833,
+    "totalSeconds": 143.34248917600007
+  },
+  "config": {
+    "positions": 14000,
+    "pretrain_epochs": 3,
+    "epochs": 10,
+    "batch_size": 64,
+    "k": 12,
+    "learning_rate": 0.0025,
+    "eval_games": 24,
+    "seed": 20261224,
+    "out": "models/gomoku-lite.bin",
+    "js_out": "src/model-data.js",
+    "report": "models/training-report.json",
+    "fixtures": "tests/fixtures/model-fixtures.json",
+    "max_moves": 85,
+    "lr_decay": 0.92,
+    "l2": 1e-05,
+    "grad_clip": 5.0,
+    "baseline_games": 16,
+    "max_eval_moves": 90,
+    "eval_temperature": 0.8
+  },
+  "data": {
+    "phaseA": {
+      "positions": 7000,
+      "games": 186,
+      "winsBlack": 97,
+      "winsWhite": 73,
+      "truncatedOrDraw": 16,
+      "avgGameMoves": 37.79032258064516,
+      "urgentPositions": 170,
+      "blockPositions": 752,
+      "seconds": 39.80500506399994,
+      "gameIdMin": 1,
+      "gameIdMax": 186
+    },
+    "phaseB": {
+      "positions": 7000,
+      "games": 174,
+      "winsBlack": 90,
+      "winsWhite": 67,
+      "truncatedOrDraw": 17,
+      "avgGameMoves": 40.38505747126437,
+      "urgentPositions": 156,
+      "blockPositions": 718,
+      "seconds": 42.25553800800026,
+      "gameIdMin": 187,
+      "gameIdMax": 360
+    },
+    "validation": {
+      "positions": 1000,
+      "games": 26,
+      "winsBlack": 14,
+      "winsWhite": 7,
+      "truncatedOrDraw": 5,
+      "avgGameMoves": 40.80769230769231,
+      "urgentPositions": 21,
+      "blockPositions": 109,
+      "seconds": 5.734202297000138,
+      "gameIdMin": 1000000,
+      "gameIdMax": 1000025
+    },
+    "trainPositions": 14000,
+    "validationPositions": 1000,
+    "validationGameIdsRange": [
+      1000000,
+      1000025
+    ],
+    "trainGameIdsRange": [
+      1,
+      360
+    ],
+    "gameIdsDisjoint": true,
+    "independentValidationSeed": true,
+    "featureDType": "float32",
+    "trainFeatureMB": 320.4345703125
+  },
+  "loss": {
+    "initialValLoss": 2.4985046319642437,
+    "finalFloatValLoss": 1.5981049074734226,
+    "initialValTop1": 0.072,
+    "initialValTop3": 0.239,
+    "valTop1": 0.612,
+    "valTop3": 0.862,
+    "quantizedValTop1": 0.613,
+    "quantizedValTop3": 0.86,
+    "pretrainHistory": [
+      {
+        "epoch": 1,
+        "phase": "pretrain",
+        "learningRate": 0.0025,
+        "trainLoss": 2.078803948697752,
+        "valLoss": 2.103558234586078,
+        "trainTop1": 0.3527142857142857,
+        "valTop1": 0.327,
+        "valTop3": 0.623,
+        "isBest": true
+      },
+      {
+        "epoch": 2,
+        "phase": "pretrain",
+        "learningRate": 0.0023,
+        "trainLoss": 1.7773570249046273,
+        "valLoss": 1.8171521901394012,
+        "trainTop1": 0.5148571428571429,
+        "valTop1": 0.466,
+        "valTop3": 0.781,
+        "isBest": true
+      },
+      {
+        "epoch": 3,
+        "phase": "pretrain",
+        "learningRate": 0.0021160000000000003,
+        "trainLoss": 1.6841688284146663,
+        "valLoss": 1.7429921528770387,
+        "trainTop1": 0.549,
+        "valTop1": 0.505,
+        "valTop3": 0.79,
+        "isBest": true
+      }
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "phase": "final",
+        "learningRate": 0.0025,
+        "trainLoss": 1.6596848778778464,
+        "valLoss": 1.6846676490999508,
+        "trainTop1": 0.5545714285714286,
+        "valTop1": 0.539,
+        "valTop3": 0.819,
+        "isBest": true
+      },
+      {
+        "epoch": 2,
+        "phase": "final",
+        "learningRate": 0.0023,
+        "trainLoss": 1.6012321599332395,
+        "valLoss": 1.6472373808043934,
+        "trainTop1": 0.5888571428571429,
+        "valTop1": 0.57,
+        "valTop3": 0.83,
+        "isBest": true
+      },
+      {
+        "epoch": 3,
+        "phase": "final",
+        "learningRate": 0.0021160000000000003,
+        "trainLoss": 1.5768291610396654,
+        "valLoss": 1.6293259655673542,
+        "trainTop1": 0.6016428571428571,
+        "valTop1": 0.571,
+        "valTop3": 0.84,
+        "isBest": true
+      },
+      {
+        "epoch": 4,
+        "phase": "final",
+        "learningRate": 0.00194672,
+        "trainLoss": 1.5562874744048554,
+        "valLoss": 1.6216364812306105,
+        "trainTop1": 0.6146428571428572,
+        "valTop1": 0.582,
+        "valTop3": 0.84,
+        "isBest": true
+      },
+      {
+        "epoch": 5,
+        "phase": "final",
+        "learningRate": 0.0017909824000000001,
+        "trainLoss": 1.5427872812468706,
+        "valLoss": 1.6161852343108727,
+        "trainTop1": 0.6378571428571429,
+        "valTop1": 0.6,
+        "valTop3": 0.858,
+        "isBest": true
+      },
+      {
+        "epoch": 6,
+        "phase": "final",
+        "learningRate": 0.0016477038080000004,
+        "trainLoss": 1.5288241670339189,
+        "valLoss": 1.603521994901014,
+        "trainTop1": 0.6290714285714286,
+        "valTop1": 0.594,
+        "valTop3": 0.852,
+        "isBest": true
+      },
+      {
+        "epoch": 7,
+        "phase": "final",
+        "learningRate": 0.0015158875033600002,
+        "trainLoss": 1.5146851072655105,
+        "valLoss": 1.6002455102972506,
+        "trainTop1": 0.6386428571428572,
+        "valTop1": 0.592,
+        "valTop3": 0.852,
+        "isBest": true
+      },
+      {
+        "epoch": 8,
+        "phase": "final",
+        "learningRate": 0.0013946165030912006,
+        "trainLoss": 1.5111492253709469,
+        "valLoss": 1.6021351575430771,
+        "trainTop1": 0.6396428571428572,
+        "valTop1": 0.582,
+        "valTop3": 0.854,
+        "isBest": false
+      },
+      {
+        "epoch": 9,
+        "phase": "final",
+        "learningRate": 0.0012830471828439043,
+        "trainLoss": 1.5022045806237645,
+        "valLoss": 1.6007154266790236,
+        "trainTop1": 0.6512142857142857,
+        "valTop1": 0.59,
+        "valTop3": 0.856,
+        "isBest": false
+      },
+      {
+        "epoch": 10,
+        "phase": "final",
+        "learningRate": 0.0011804034082163921,
+        "trainLoss": 1.4998259700913936,
+        "valLoss": 1.5981049074734226,
+        "trainTop1": 0.6619285714285714,
+        "valTop1": 0.612,
+        "valTop3": 0.862,
+        "isBest": true
+      }
+    ],
+    "curve": [
+      {
+        "epoch": 1,
+        "phase": "pretrain",
+        "learningRate": 0.0025,
+        "trainLoss": 2.078803948697752,
+        "valLoss": 2.103558234586078,
+        "trainTop1": 0.3527142857142857,
+        "valTop1": 0.327,
+        "valTop3": 0.623,
+        "isBest": true
+      },
+      {
+        "epoch": 2,
+        "phase": "pretrain",
+        "learningRate": 0.0023,
+        "trainLoss": 1.7773570249046273,
+        "valLoss": 1.8171521901394012,
+        "trainTop1": 0.5148571428571429,
+        "valTop1": 0.466,
+        "valTop3": 0.781,
+        "isBest": true
+      },
+      {
+        "epoch": 3,
+        "phase": "pretrain",
+        "learningRate": 0.0021160000000000003,
+        "trainLoss": 1.6841688284146663,
+        "valLoss": 1.7429921528770387,
+        "trainTop1": 0.549,
+        "valTop1": 0.505,
+        "valTop3": 0.79,
+        "isBest": true
+      },
+      {
+        "epoch": 1,
+        "phase": "final",
+        "learningRate": 0.0025,
+        "trainLoss": 1.6596848778778464,
+        "valLoss": 1.6846676490999508,
+        "trainTop1": 0.5545714285714286,
+        "valTop1": 0.539,
+        "valTop3": 0.819,
+        "isBest": true
+      },
+      {
+        "epoch": 2,
+        "phase": "final",
+        "learningRate": 0.0023,
+        "trainLoss": 1.6012321599332395,
+        "valLoss": 1.6472373808043934,
+        "trainTop1": 0.5888571428571429,
+        "valTop1": 0.57,
+        "valTop3": 0.83,
+        "isBest": true
+      },
+      {
+        "epoch": 3,
+        "phase": "final",
+        "learningRate": 0.0021160000000000003,
+        "trainLoss": 1.5768291610396654,
+        "valLoss": 1.6293259655673542,
+        "trainTop1": 0.6016428571428571,
+        "valTop1": 0.571,
+        "valTop3": 0.84,
+        "isBest": true
+      },
+      {
+        "epoch": 4,
+        "phase": "final",
+        "learningRate": 0.00194672,
+        "trainLoss": 1.5562874744048554,
+        "valLoss": 1.6216364812306105,
+        "trainTop1": 0.6146428571428572,
+        "valTop1": 0.582,
+        "valTop3": 0.84,
+        "isBest": true
+      },
+      {
+        "epoch": 5,
+        "phase": "final",
+        "learningRate": 0.0017909824000000001,
+        "trainLoss": 1.5427872812468706,
+        "valLoss": 1.6161852343108727,
+        "trainTop1": 0.6378571428571429,
+        "valTop1": 0.6,
+        "valTop3": 0.858,
+        "isBest": true
+      },
+      {
+        "epoch": 6,
+        "phase": "final",
+        "learningRate": 0.0016477038080000004,
+        "trainLoss": 1.5288241670339189,
+        "valLoss": 1.603521994901014,
+        "trainTop1": 0.6290714285714286,
+        "valTop1": 0.594,
+        "valTop3": 0.852,
+        "isBest": true
+      },
+      {
+        "epoch": 7,
+        "phase": "final",
+        "learningRate": 0.0015158875033600002,
+        "trainLoss": 1.5146851072655105,
+        "valLoss": 1.6002455102972506,
+        "trainTop1": 0.6386428571428572,
+        "valTop1": 0.592,
+        "valTop3": 0.852,
+        "isBest": true
+      },
+      {
+        "epoch": 8,
+        "phase": "final",
+        "learningRate": 0.0013946165030912006,
+        "trainLoss": 1.5111492253709469,
+        "valLoss": 1.6021351575430771,
+        "trainTop1": 0.6396428571428572,
+        "valTop1": 0.582,
+        "valTop3": 0.854,
+        "isBest": false
+      },
+      {
+        "epoch": 9,
+        "phase": "final",
+        "learningRate": 0.0012830471828439043,
+        "trainLoss": 1.5022045806237645,
+        "valLoss": 1.6007154266790236,
+        "trainTop1": 0.6512142857142857,
+        "valTop1": 0.59,
+        "valTop3": 0.856,
+        "isBest": false
+      },
+      {
+        "epoch": 10,
+        "phase": "final",
+        "learningRate": 0.0011804034082163921,
+        "trainLoss": 1.4998259700913936,
+        "valLoss": 1.5981049074734226,
+        "trainTop1": 0.6619285714285714,
+        "valTop1": 0.612,
+        "valTop3": 0.862,
+        "isBest": true
+      }
+    ]
+  },
+  "initialValTop1": 0.072,
+  "valTop1": 0.612,
+  "valTop3": 0.862,
+  "pretrainHistory": [
+    {
+      "epoch": 1,
+      "phase": "pretrain",
+      "learningRate": 0.0025,
+      "trainLoss": 2.078803948697752,
+      "valLoss": 2.103558234586078,
+      "trainTop1": 0.3527142857142857,
+      "valTop1": 0.327,
+      "valTop3": 0.623,
+      "isBest": true
+    },
+    {
+      "epoch": 2,
+      "phase": "pretrain",
+      "learningRate": 0.0023,
+      "trainLoss": 1.7773570249046273,
+      "valLoss": 1.8171521901394012,
+      "trainTop1": 0.5148571428571429,
+      "valTop1": 0.466,
+      "valTop3": 0.781,
+      "isBest": true
+    },
+    {
+      "epoch": 3,
+      "phase": "pretrain",
+      "learningRate": 0.0021160000000000003,
+      "trainLoss": 1.6841688284146663,
+      "valLoss": 1.7429921528770387,
+      "trainTop1": 0.549,
+      "valTop1": 0.505,
+      "valTop3": 0.79,
+      "isBest": true
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "phase": "final",
+      "learningRate": 0.0025,
+      "trainLoss": 1.6596848778778464,
+      "valLoss": 1.6846676490999508,
+      "trainTop1": 0.5545714285714286,
+      "valTop1": 0.539,
+      "valTop3": 0.819,
+      "isBest": true
+    },
+    {
+      "epoch": 2,
+      "phase": "final",
+      "learningRate": 0.0023,
+      "trainLoss": 1.6012321599332395,
+      "valLoss": 1.6472373808043934,
+      "trainTop1": 0.5888571428571429,
+      "valTop1": 0.57,
+      "valTop3": 0.83,
+      "isBest": true
+    },
+    {
+      "epoch": 3,
+      "phase": "final",
+      "learningRate": 0.0021160000000000003,
+      "trainLoss": 1.5768291610396654,
+      "valLoss": 1.6293259655673542,
+      "trainTop1": 0.6016428571428571,
+      "valTop1": 0.571,
+      "valTop3": 0.84,
+      "isBest": true
+    },
+    {
+      "epoch": 4,
+      "phase": "final",
+      "learningRate": 0.00194672,
+      "trainLoss": 1.5562874744048554,
+      "valLoss": 1.6216364812306105,
+      "trainTop1": 0.6146428571428572,
+      "valTop1": 0.582,
+      "valTop3": 0.84,
+      "isBest": true
+    },
+    {
+      "epoch": 5,
+      "phase": "final",
+      "learningRate": 0.0017909824000000001,
+      "trainLoss": 1.5427872812468706,
+      "valLoss": 1.6161852343108727,
+      "trainTop1": 0.6378571428571429,
+      "valTop1": 0.6,
+      "valTop3": 0.858,
+      "isBest": true
+    },
+    {
+      "epoch": 6,
+      "phase": "final",
+      "learningRate": 0.0016477038080000004,
+      "trainLoss": 1.5288241670339189,
+      "valLoss": 1.603521994901014,
+      "trainTop1": 0.6290714285714286,
+      "valTop1": 0.594,
+      "valTop3": 0.852,
+      "isBest": true
+    },
+    {
+      "epoch": 7,
+      "phase": "final",
+      "learningRate": 0.0015158875033600002,
+      "trainLoss": 1.5146851072655105,
+      "valLoss": 1.6002455102972506,
+      "trainTop1": 0.6386428571428572,
+      "valTop1": 0.592,
+      "valTop3": 0.852,
+      "isBest": true
+    },
+    {
+      "epoch": 8,
+      "phase": "final",
+      "learningRate": 0.0013946165030912006,
+      "trainLoss": 1.5111492253709469,
+      "valLoss": 1.6021351575430771,
+      "trainTop1": 0.6396428571428572,
+      "valTop1": 0.582,
+      "valTop3": 0.854,
+      "isBest": false
+    },
+    {
+      "epoch": 9,
+      "phase": "final",
+      "learningRate": 0.0012830471828439043,
+      "trainLoss": 1.5022045806237645,
+      "valLoss": 1.6007154266790236,
+      "trainTop1": 0.6512142857142857,
+      "valTop1": 0.59,
+      "valTop3": 0.856,
+      "isBest": false
+    },
+    {
+      "epoch": 10,
+      "phase": "final",
+      "learningRate": 0.0011804034082163921,
+      "trainLoss": 1.4998259700913936,
+      "valLoss": 1.5981049074734226,
+      "trainTop1": 0.6619285714285714,
+      "valTop1": 0.612,
+      "valTop3": 0.862,
+      "isBest": true
+    }
+  ],
+  "rawImmediateWinRecall": 0.94,
+  "tacticalPassRate": 1.0,
+  "tactics": {
+    "floatModel": {
+      "urgentCases": 200,
+      "rawImmediateWinRecall": 0.94,
+      "protectedTacticalPassRate": 1.0,
+      "mustBlockCases": 100,
+      "rawMustBlockHitRate": 0.91,
+      "rawMustBlockPassRate": 0.49,
+      "protectedMustBlockPassRate": 0.53
+    },
+    "quantizedModel": {
+      "urgentCases": 200,
+      "rawImmediateWinRecall": 0.94,
+      "protectedTacticalPassRate": 1.0,
+      "mustBlockCases": 100,
+      "rawMustBlockHitRate": 0.91,
+      "rawMustBlockPassRate": 0.49,
+      "protectedMustBlockPassRate": 0.53,
+      "protectedBlockSelectionRate": 1.0,
+      "singleThreatBlockCases": 53,
+      "protectedSingleThreatBlockPassRate": 1.0
+    },
+    "sets": {
+      "gamesSimulated": 60,
+      "urgentCases": 200,
+      "mustBlockCases": 100,
+      "urgentSources": {
+        "selfPlay": 60,
+        "synthetic": 140
+      },
+      "mustBlockSources": {
+        "selfPlay": 50,
+        "synthetic": 50
+      }
+    }
+  },
+  "gamesVsUntrained": {
+    "wins": 24,
+    "losses": 0,
+    "draws": 0,
+    "games": 24,
+    "winRate": 1.0,
+    "nonLossRate": 1.0,
+    "modelWinsAsBlack": 12,
+    "modelWinsAsWhite": 12,
+    "avgMoves": 14.5,
+    "maxMoves": 90,
+    "protection": "immediate-win/block",
+    "temperature": 0.8
+  },
+  "winRateVsUntrained": 1.0,
+  "gamesVsHeuristic": {
+    "wins": 0,
+    "losses": 15,
+    "draws": 1,
+    "games": 16,
+    "winRate": 0.0,
+    "nonLossRate": 0.0625,
+    "modelWinsAsBlack": 0,
+    "modelWinsAsWhite": 0,
+    "avgMoves": 33.0625,
+    "maxMoves": 90,
+    "protection": "immediate-win/block",
+    "temperature": 0.8
+  },
+  "quantizationError": {
+    "maxAbsError": 0.13625574111938477,
+    "meanAbsError": 0.017674720555078238,
+    "samplePositions": 512,
+    "candidateLogits": 6144
+  },
+  "artifacts": {
+    "modelPath": "/workspace/models/gomoku-lite.bin",
+    "jsPath": "/workspace/src/model-data.js",
+    "reportPath": "/workspace/models/training-report.json",
+    "fixturesPath": "/workspace/tests/fixtures/model-fixtures.json",
+    "fixturesCases": 12,
+    "jsBytes": 52291,
+    "fixturesBytes": 203394
+  },
+  "headerLayers": [
+    {
+      "name": "fc1",
+      "in": 500,
+      "out": 64,
+      "scalesOffset": 0,
+      "scalesLength": 64,
+      "weightsOffset": 256,
+      "weightsLength": 32000,
+      "biasOffset": 32256,
+      "biasLength": 64
+    },
+    {
+      "name": "fc2",
+      "in": 64,
+      "out": 64,
+      "scalesOffset": 32512,
+      "scalesLength": 64,
+      "weightsOffset": 32768,
+      "weightsLength": 4096,
+      "biasOffset": 36864,
+      "biasLength": 64
+    },
+    {
+      "name": "fc3",
+      "in": 64,
+      "out": 1,
+      "scalesOffset": 37120,
+      "scalesLength": 1,
+      "weightsOffset": 37124,
+      "weightsLength": 64,
+      "biasOffset": 37188,
+      "biasLength": 1
+    }
+  ]
+}
