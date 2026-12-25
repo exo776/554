@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ede0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="五子棋">
+  <title>五子棋 · 小模型人机</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" width="38" height="38" class="brand-icon">
+        <div>
+          <h1>五子棋</h1>
+          <p class="brand-sub">GOMOKU LITE · 方寸之间</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="exec-badge" class="badge">本地推理 · 可离线</span>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="切换音效" aria-pressed="true" title="音效">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" type="button" aria-label="对局设置" title="设置">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="board-col">
+        <div class="status-card">
+          <div class="status-top">
+            <span id="mode-label" class="mode-pill">人机 · 标准</span>
+            <div class="players">
+              <span id="player-black" class="player-chip active"><i class="stone-dot black"></i><span id="black-label">你（黑）</span></span>
+              <span id="player-white" class="player-chip"><i class="stone-dot white"></i><span id="white-label">AI（白）</span></span>
+            </div>
+            <span id="move-number" class="move-number">第 1 手</span>
+          </div>
+          <div class="status-bottom">
+            <p id="status-message" class="status-message" aria-live="polite">轮到你落子</p>
+            <p id="think-meta" class="think-meta">小模型本地推理</p>
+          </div>
+        </div>
+
+        <div class="board-stage">
+          <canvas id="board" tabindex="0" aria-label="五子棋棋盘，支持点击、触控拖动放大镜或方向键加回车落子"></canvas>
+          <div id="result-banner" class="result-banner" hidden>
+            <div class="result-inner">
+              <p id="result-title" class="result-title">对局结束</p>
+              <p id="result-subtitle" class="result-subtitle">—</p>
+              <div class="result-actions">
+                <button id="btn-result-again" class="btn primary" type="button">再来一局</button>
+                <button id="btn-result-close" class="btn ghost" type="button">查看棋盘</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="touch-tip">提示：手指按住棋盘拖动可用放大镜精准选点，松手落子</p>
+      </section>
+
+      <aside class="panel-col">
+        <div class="panel-card">
+          <div class="action-row">
+            <button id="btn-undo" class="btn secondary" type="button">悔棋</button>
+            <button id="btn-new" class="btn primary" type="button">新对局</button>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">AI 难度</div>
+            <div id="difficulty-control" class="segmented" role="group" aria-label="AI 难度">
+              <button type="button" data-difficulty="beginner">入门</button>
+              <button type="button" data-difficulty="standard" class="active">标准</button>
+              <button type="button" data-difficulty="hard">困难</button>
+            </div>
+          </div>
+
+          <div class="field-group quick-settings">
+            <div class="field-label">棋盘辅助</div>
+            <div class="quick-toggles">
+              <label class="mini-toggle"><input type="checkbox" id="quick-numbers"> 手数</label>
+              <label class="mini-toggle"><input type="checkbox" id="quick-coords"> 坐标</label>
+            </div>
+          </div>
+
+          <div class="model-card">
+            <div class="model-card-head">
+              <strong>Gomoku-Lite 小模型</strong>
+              <span id="model-size-inline" class="model-size">—</span>
+            </div>
+            <p class="model-desc">电脑端训练 + INT8 量化，完全在你的手机本地推理；一手必胜与必堵由规则兜底。</p>
+            <button id="btn-model" class="btn outline full" type="button">查看模型档案与实测数据</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">15×15 · 无禁手 · 五连即胜（长连算赢） · 支持离线游玩</footer>
+  </div>
+
+  <dialog id="settings-dialog" class="dialog">
+    <div class="dialog-head">
+      <h2>对局设置</h2>
+      <button class="icon-btn" type="button" data-close="settings-dialog" aria-label="关闭设置">✕</button>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">对局模式</div>
+      <div id="mode-control" class="segmented" role="group" aria-label="对局模式">
+        <button type="button" data-mode="ai">人机对弈</button>
+        <button type="button" data-mode="pvp">双人对弈</button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">执子方（人机模式）</div>
+      <div id="side-control" class="segmented" role="group" aria-label="执子方">
+        <button type="button" data-side="1">执黑先手</button>
+        <button type="button" data-side="2">执白后手</button>
+      </div>
+    </div>
+
+    <div class="switch-list">
+      <label class="switch-row" for="opt-numbers">
+        <span>显示手数序号</span>
+        <input type="checkbox" id="opt-numbers">
+      </label>
+      <label class="switch-row" for="opt-coords">
+        <span>显示棋盘坐标</span>
+        <input type="checkbox" id="opt-coords">
+      </label>
+      <label class="switch-row" for="opt-sound">
+        <span>落子音效</span>
+        <input type="checkbox" id="opt-sound">
+      </label>
+    </div>
+
+    <div class="install-box">
+      <button id="btn-install" class="btn secondary full" type="button">添加到主屏幕</button>
+      <p id="install-hint" class="hint">添加到手机主屏幕后可像 App 一样全屏离线游玩。</p>
+    </div>
+  </dialog>
+
+  <dialog id="model-dialog" class="dialog model-dialog">
+    <div class="dialog-head">
+      <h2>Gomoku-Lite 模型档案</h2>
+      <button class="icon-btn" type="button" data-close="model-dialog" aria-label="关闭模型档案">✕</button>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric"><span class="metric-label">验证集 Top-1（量化）</span><strong id="m-top1" class="metric-val accent">—</strong></div>
+      <div class="metric"><span class="metric-label">验证集 Top-3（量化）</span><strong id="m-top3" class="metric-val">—</strong></div>
+      <div class="metric"><span class="metric-label">模型文件体积</span><strong id="m-size" class="metric-val accent">—</strong><small id="m-bytes" class="metric-sub">—</small></div>
+      <div class="metric"><span class="metric-label">网络结构</span><strong id="m-arch" class="metric-val">—</strong></div>
+      <div class="metric"><span class="metric-label">验证集交叉熵 Loss</span><strong id="m-loss" class="metric-val">—</strong></div>
+      <div class="metric"><span class="metric-label">裸模型一手胜召回</span><strong id="m-raw-win" class="metric-val">—</strong></div>
+      <div class="metric"><span class="metric-label">保护后一手必胜</span><strong id="m-prot-win" class="metric-val accent">—</strong></div>
+      <div class="metric"><span class="metric-label">对手一手威胁必堵</span><strong id="m-block" class="metric-val accent">—</strong></div>
+      <div class="metric"><span class="metric-label">单威胁完全化解率</span><strong id="m-single-block" class="metric-val">—</strong></div>
+      <div class="metric"><span class="metric-label">对未训练模型（同保护）</span><strong id="m-record" class="metric-val">—</strong></div>
+    </div>
+
+    <div class="bench-box">
+      <div class="bench-row">
+        <span class="field-label">本机纯模型推理测速</span>
+        <button id="btn-run-bench" class="btn outline small" type="button">重新测速</button>
+      </div>
+      <p id="m-bench" class="bench-val">—</p>
+    </div>
+
+    <div class="curve-box">
+      <div class="field-label">验证集学习曲线</div>
+      <canvas id="learning-curve" width="640" height="220"></canvas>
+      <p id="curve-caption" class="hint">—</p>
+    </div>
+
+    <div class="honesty-box">
+      <p id="honesty-note" class="honesty-note">—</p>
+      <p class="hash-line">SHA-256：<code id="m-hash">—</code></p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="src/engine.js"></script>
+  <script src="src/features.js"></script>
+  <script src="src/model.js"></script>
+  <script src="src/model-data.js"></script>
+  <script src="src/ai.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/ai-client.js"></script>
+  <script src="src/board-view.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

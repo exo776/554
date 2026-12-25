@@ -1,0 +1,198 @@
+{
+  "model": {
+    "parameterCount": 36289,
+    "quantizedBytes": 37912,
+    "sha256": "3a7bc3992d53864828e9334e753a96c3f7433fa94cea6b01e4b2b3d287d25086",
+    "format": "GML1 (INT8 per-output-channel, float32 scales/biases)",
+    "trainingSummary": {
+      "seed": 20261225,
+      "trainingSeconds": 720.0,
+      "pretrainGames": 230,
+      "pretrainSamples": 7487,
+      "daggerSamples": 4636,
+      "finetuneMixedSamples": 9636,
+      "valGames": 36,
+      "valSamples": 1267,
+      "valCandidates": 12,
+      "untrainedTop1": 0.10891870560378848,
+      "untrainedLoss": 2.4984,
+      "initialTop1": 0.8303078137332282,
+      "initialLoss": 0.5642,
+      "floatTop1": 0.8981846882399369,
+      "floatTop3": 0.9731649565903709,
+      "floatLoss": 0.3758,
+      "bestFinetuneEpoch": 9,
+      "quantTop1": 0.9005524861878453,
+      "quantTop3": 0.9731649565903709,
+      "quantLoss": 0.3749,
+      "quantMaxLogitErr": 0.29336047172546387,
+      "rawWinRecall": 0.73,
+      "rawWinCount": "73/100",
+      "protectedWinRate": 1.0,
+      "protectedWinCount": "100/100",
+      "protectedBlockRate": 1.0,
+      "protectedBlockCount": "100/100",
+      "singleThreatBlockPassRate": 1.0,
+      "singleThreatBlockCount": "100/100",
+      "selfPlayWins": 24,
+      "selfPlayLosses": 0,
+      "selfPlayDraws": 0,
+      "evalGames": 24
+    },
+    "learningCurve": [
+      {
+        "stage": "pretrain",
+        "epoch": 1,
+        "trainLoss": 1.641180152567024,
+        "valLoss": 1.105157732963562,
+        "valTop1": 0.6708760852407262,
+        "valTop3": 0.8942383583267561
+      },
+      {
+        "stage": "pretrain",
+        "epoch": 2,
+        "trainLoss": 0.9773669874566233,
+        "valLoss": 0.687783420085907,
+        "valTop1": 0.7955801104972375,
+        "valTop3": 0.941594317284925
+      },
+      {
+        "stage": "pretrain",
+        "epoch": 3,
+        "trainLoss": 0.7643848959452066,
+        "valLoss": 0.5641697645187378,
+        "valTop1": 0.8303078137332282,
+        "valTop3": 0.9581689029202841
+      },
+      {
+        "stage": "finetune",
+        "epoch": 1,
+        "trainLoss": 0.660484018951457,
+        "valLoss": 0.5301864147186279,
+        "valTop1": 0.8539857932123125,
+        "valTop3": 0.9589581689029203
+      },
+      {
+        "stage": "finetune",
+        "epoch": 2,
+        "trainLoss": 0.5553310908229145,
+        "valLoss": 0.476061075925827,
+        "valTop1": 0.8705603788476717,
+        "valTop3": 0.9668508287292817
+      },
+      {
+        "stage": "finetune",
+        "epoch": 3,
+        "trainLoss": 0.5142305178555432,
+        "valLoss": 0.4648890197277069,
+        "valTop1": 0.8666140489344909,
+        "valTop3": 0.9644830307813733
+      },
+      {
+        "stage": "finetune",
+        "epoch": 4,
+        "trainLoss": 0.46978263362057954,
+        "valLoss": 0.466378778219223,
+        "valTop1": 0.8713496448303079,
+        "valTop3": 0.9660615627466457
+      },
+      {
+        "stage": "finetune",
+        "epoch": 5,
+        "trainLoss": 0.4479310340340564,
+        "valLoss": 0.4173898696899414,
+        "valTop1": 0.8973954222573007,
+        "valTop3": 0.9707971586424625
+      },
+      {
+        "stage": "finetune",
+        "epoch": 6,
+        "trainLoss": 0.421744148697186,
+        "valLoss": 0.42152300477027893,
+        "valTop1": 0.8887134964483031,
+        "valTop3": 0.9676400947119179
+      },
+      {
+        "stage": "finetune",
+        "epoch": 7,
+        "trainLoss": 0.406020484531656,
+        "valLoss": 0.4359338879585266,
+        "valTop1": 0.8847671665351223,
+        "valTop3": 0.9700078926598263
+      },
+      {
+        "stage": "finetune",
+        "epoch": 8,
+        "trainLoss": 0.396308177107612,
+        "valLoss": 0.4037294387817383,
+        "valTop1": 0.9005524861878453,
+        "valTop3": 0.9755327545382794
+      },
+      {
+        "stage": "finetune",
+        "epoch": 9,
+        "trainLoss": 0.3815039998746866,
+        "valLoss": 0.37582826614379883,
+        "valTop1": 0.8981846882399369,
+        "valTop3": 0.9731649565903709
+      },
+      {
+        "stage": "finetune",
+        "epoch": 10,
+        "trainLoss": 0.35212722495938376,
+        "valLoss": 0.3894437551498413,
+        "valTop1": 0.904498816101026,
+        "valTop3": 0.9771112865035517
+      }
+    ]
+  },
+  "header": {
+    "format": "GML1",
+    "name": "gomoku-lite",
+    "version": "1.0.0",
+    "featureVersion": 1,
+    "inputSize": 500,
+    "parameterCount": 36289,
+    "quantization": "int8-per-output-column",
+    "layers": [
+      {
+        "name": "dense1",
+        "in": 500,
+        "out": 64,
+        "activation": "relu",
+        "scalesOffset": 0,
+        "scalesLength": 256,
+        "weightsOffset": 256,
+        "weightsLength": 32000,
+        "biasOffset": 32256,
+        "biasLength": 256
+      },
+      {
+        "name": "dense2",
+        "in": 64,
+        "out": 64,
+        "activation": "relu",
+        "scalesOffset": 32512,
+        "scalesLength": 256,
+        "weightsOffset": 32768,
+        "weightsLength": 4096,
+        "biasOffset": 36864,
+        "biasLength": 256
+      },
+      {
+        "name": "logits",
+        "in": 64,
+        "out": 1,
+        "activation": "linear",
+        "scalesOffset": 37120,
+        "scalesLength": 4,
+        "weightsOffset": 37124,
+        "weightsLength": 64,
+        "biasOffset": 37188,
+        "biasLength": 4
+      }
+    ],
+    "pad": "x",
+    "trainingSeed": 20261225
+  }
+}
